@@ -6,6 +6,12 @@ const app = express();
 const PORT = 5000;
 
 app.use(express.json()); // [cite: 1053]
+const authRoutes = require("./routes/authRoutes");
+app.use("/api/auth", authRoutes); // تشغيل مسارات التسجيل والدخول
+
+// وهيك بنقدر نستخدم الـ Middleware لحماية مسار التبرعات (Items)
+// const authenticate = require("./middlewares/authMiddleware");
+// app.use("/api/items", authenticate, itemRoutes);
 
 // استدعاء ملف المسارات (Routes) [cite: 1054]
 const itemRoutes = require("./routes/itemRoutes");
